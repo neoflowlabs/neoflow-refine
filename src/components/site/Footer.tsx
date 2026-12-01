@@ -9,7 +9,7 @@ export function Footer() {
           <div className="md:col-span-2 space-y-4">
             <Logo />
             <p className="text-sm text-muted-foreground max-w-sm">
-              Engineering automation, IoT, and EduTech systems precision-built for businesses that demand more.
+              Smart Systems. Smarter Operations. WhatsApp automation and business systems for Sri Lankan companies.
             </p>
             <div className="flex items-center gap-3 text-muted-foreground">
               <a href="https://www.instagram.com/neoflow_labs/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:text-primary transition-colors"><Instagram size={18} /></a>
@@ -36,7 +36,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-12 flex flex-col md:flex-row items-center justify-between gap-4 border-t border-border/40 pt-6 text-xs text-muted-foreground">
-          <p>© {new Date().getFullYear()} NeoFlow Labs. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} NeoFlow Labs (Private) Limited · Reg. No. PV00347999 · All rights reserved.</p>
           <div className="flex items-center gap-4">
             <Link to="/privacy-policy" className="hover:text-primary">Privacy Policy</Link>
             <Link to="/connect" className="hover:text-primary">Connect WhatsApp</Link>
