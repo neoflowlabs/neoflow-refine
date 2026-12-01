@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ShieldCheck, Server, Receipt, Wrench } from "lucide-react";
+import founderPhoto from "@/assets/founder-sanula.webp";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -38,13 +39,27 @@ function AboutPage() {
       </section>
 
       {/* STORY */}
-      <section className="mx-auto max-w-4xl px-6 py-16">
+      <section className="mx-auto max-w-5xl px-6 py-16 grid md:grid-cols-[260px_1fr] gap-10 md:gap-14 items-start">
+        <figure className="md:sticky md:top-24">
+          <img
+            src={founderPhoto}
+            alt="Sanula Amarasinghe, Founder and CEO of NeoFlow Labs"
+            width={640}
+            height={800}
+            className="w-48 md:w-full rounded-2xl border border-border/60 object-cover"
+          />
+          <figcaption className="mt-3 text-sm">
+            <span className="text-foreground">Sanula Amarasinghe</span>
+            <span className="block text-muted-foreground">Founder &amp; CEO</span>
+          </figcaption>
+        </figure>
+        <div>
         <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3">Why I started it</p>
         <div className="space-y-5 text-muted-foreground leading-relaxed text-[17px]">
           <p>
-            I'm Neo, the founder. My background is in mechatronics engineering, so I've always been the
-            person who wants to know how a thing actually works, and how to make it work without someone
-            standing over it.
+            I'm Sanula, the founder. I'm a mechatronics engineer, and before NeoFlow I worked at MAS
+            Holdings, one of Sri Lanka's largest manufacturing groups. Seeing operations at that scale
+            showed me how much time even well-run businesses lose to manual processes.
           </p>
           <p>
             When I started looking closely at local businesses, I kept seeing the same thing. The demand
@@ -63,6 +78,7 @@ function AboutPage() {
             When you work with NeoFlow, you work with me directly, from the first call through to support
             long after go-live.
           </p>
+        </div>
         </div>
       </section>
 

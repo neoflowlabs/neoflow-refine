@@ -29,9 +29,9 @@ export function Footer() {
           <div>
             <h4 className="text-xs font-medium uppercase tracking-widest text-muted-foreground mb-4 font-sans">Contact</h4>
             <ul className="space-y-3 text-sm text-muted-foreground">
-              <li className="flex items-center gap-2"><MapPin size={14} className="text-primary" /> Sri Lanka</li>
-              <li className="flex items-center gap-2"><Mail size={14} className="text-primary" /> neoflowlabs@gmail.com</li>
-              <li className="flex items-center gap-2"><Phone size={14} className="text-primary" /> 0779138604</li>
+              <li className="flex items-center gap-2"><MapPin size={14} className="text-primary" /> Gampaha, Sri Lanka</li>
+              <li className="flex items-center gap-2"><Mail size={14} className="text-primary" /> <a href="mailto:director@neoflowlabs.com" className="hover:text-primary">director@neoflowlabs.com</a></li>
+              <li className="flex items-center gap-2"><Phone size={14} className="text-primary" /> <a href="tel:+94717138604" className="hover:text-primary">+94 71 713 8604</a></li>
             </ul>
           </div>
         </div>
@@ -39,7 +39,7 @@ export function Footer() {
           <p>© {new Date().getFullYear()} NeoFlow Labs (Private) Limited · Reg. No. PV00347999 · All rights reserved.</p>
           <div className="flex items-center gap-4">
             <Link to="/privacy-policy" className="hover:text-primary">Privacy Policy</Link>
-            <Link to="/connect" className="hover:text-primary">Connect WhatsApp</Link>
+            <Link to="/connect" className="hover:text-primary">Client onboarding</Link>
             <p>Built in Sri Lanka · Engineering for the world.</p>
           </div>
         </div>

@@ -11,9 +11,10 @@ import {
   Check,
   CheckCheck,
 } from "lucide-react";
+import founderPhoto from "@/assets/founder-sanula.webp";
 
 // One place to change the WhatsApp number used by the buttons on this page.
-const WHATSAPP_NUMBER = "94779138604";
+const WHATSAPP_NUMBER = "94717138604";
 const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
   "Hi NeoFlow, I'd like to automate part of my business on WhatsApp."
 )}`;
@@ -161,6 +162,64 @@ function Index() {
         </p>
       </section>
 
+      {/* RESULTS */}
+      <section className="mx-auto max-w-7xl px-6 py-20 border-t border-border/40">
+        <div className="flex items-end justify-between flex-wrap gap-6 mb-10">
+          <div>
+            <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3">Recent results</p>
+            <h2 className="text-3xl md:text-4xl max-w-2xl">What changed for our clients</h2>
+          </div>
+          <Link to="/projects" className="text-sm text-muted-foreground hover:text-primary inline-flex items-center gap-2">
+            All projects <ArrowRight size={14} />
+          </Link>
+        </div>
+        <div className="grid md:grid-cols-2 gap-5">
+          {[
+            {
+              sector: "Garment manufacturing",
+              title: "Inquiry-to-quote on WhatsApp",
+              before: "Quotes were passed through WhatsApp groups and priced by hand, taking three to six hours.",
+              stat: "Under 60 sec",
+              statLabel: "quote turnaround for standard orders",
+            },
+            {
+              sector: "Education",
+              title: "Student payment management",
+              before: "Payment schedules, dues and receipts were tracked in spreadsheets with manual follow-ups.",
+              stat: "~80%",
+              statLabel: "less time spent on reconciliation",
+            },
+            {
+              sector: "Tourism",
+              title: "Itinerary and tour operations platform",
+              before: "Every itinerary was built and formatted by hand, then sent over WhatsApp and email.",
+              stat: "~70%",
+              statLabel: "less time producing itineraries",
+            },
+            {
+              sector: "Manufacturing",
+              title: "Digital gate pass system",
+              before: "Vehicle and visitor entry was logged in paper books at several gates.",
+              stat: "~65%",
+              statLabel: "faster entry processing",
+            },
+          ].map((r) => (
+            <div key={r.title} className="rounded-2xl border border-border/60 bg-card p-7 flex flex-col">
+              <p className="text-xs uppercase tracking-widest text-primary">{r.sector}</p>
+              <h3 className="mt-2 text-xl">{r.title}</h3>
+              <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+                <span className="text-foreground">Before:</span> {r.before}
+              </p>
+              <div className="mt-6 pt-5 border-t border-border/50">
+                <div className="font-display text-3xl text-primary">{r.stat}</div>
+                <div className="text-sm text-muted-foreground mt-1">{r.statLabel}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="mt-4 text-xs text-muted-foreground">Client names are withheld under confidentiality agreements.</p>
+      </section>
+
       {/* HOW WE WORK */}
       <section className="mx-auto max-w-7xl px-6 py-20 border-t border-border/40">
         <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3">How we work</p>
@@ -183,17 +242,27 @@ function Index() {
 
       {/* FOUNDER NOTE */}
       <section className="mx-auto max-w-7xl px-6 py-20 border-t border-border/40">
-        <div className="max-w-3xl">
-          <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3">A note from the founder</p>
-          <blockquote className="text-xl md:text-2xl leading-relaxed font-display">
-            "I'm a mechatronics engineer. I started NeoFlow Labs after seeing how many good businesses here
-            were held back by admin, not by demand. When you work with us, you deal with me directly, from
-            the first call to long after go-live."
-          </blockquote>
-          <p className="mt-5 text-sm text-muted-foreground">
-            Neo, Founder &amp; Director ·{" "}
-            <Link to="/about" className="underline hover:text-primary">Read our story</Link>
-          </p>
+        <div className="grid md:grid-cols-[220px_1fr] gap-8 md:gap-12 items-center max-w-5xl">
+          <img
+            src={founderPhoto}
+            alt="Sanula Amarasinghe, Founder and CEO of NeoFlow Labs"
+            width={640}
+            height={800}
+            loading="lazy"
+            className="w-40 md:w-full rounded-2xl border border-border/60 object-cover"
+          />
+          <div>
+            <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3">A note from the founder</p>
+            <blockquote className="text-xl md:text-2xl leading-relaxed font-display">
+              "I'm a mechatronics engineer. I started NeoFlow Labs after seeing how many good businesses here
+              were held back by admin, not by demand. When you work with us, you deal with me directly, from
+              the first call to long after go-live."
+            </blockquote>
+            <p className="mt-5 text-sm text-muted-foreground">
+              Sanula Amarasinghe, Founder &amp; CEO ·{" "}
+              <Link to="/about" className="underline hover:text-primary">Read our story</Link>
+            </p>
+          </div>
         </div>
       </section>
 
