@@ -9,7 +9,7 @@ export function Footer() {
           <div className="md:col-span-2 space-y-4">
             <Logo />
             <p className="text-sm text-muted-foreground max-w-sm">
-              Smart Systems. Smarter Operations. WhatsApp automation and business systems for Sri Lankan companies.
+              Smart Systems. Smarter Operations. Digital solutions for Sri Lankan businesses, and an official Meta Tech Provider.
             </p>
             <div className="flex items-center gap-3 text-muted-foreground">
               <a href="https://www.instagram.com/neoflow_labs/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:text-primary transition-colors"><Instagram size={18} /></a>

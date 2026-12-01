@@ -1,20 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ShieldCheck, Server, Receipt, Wrench } from "lucide-react";
+import { ArrowRight, ShieldCheck, Server, Receipt, Wrench, Users, LifeBuoy } from "lucide-react";
 import founderPhoto from "@/assets/founder-sanula.webp";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About NeoFlow Labs | WhatsApp Automation Company in Sri Lanka" },
+      { title: "About NeoFlow Labs | Digital Solutions Company in Sri Lanka" },
       {
         name: "description",
         content:
-          "NeoFlow Labs (Private) Limited is a Sri Lankan automation company and official Meta Tech Provider, founded in 2025 by a mechatronics engineer.",
+          "NeoFlow Labs (Private) Limited is a Sri Lankan digital solutions company and official Meta Tech Provider, founded in 2025 by a mechatronics engineer.",
       },
       { property: "og:title", content: "About NeoFlow Labs" },
       {
         property: "og:description",
-        content: "Founded in 2025 by a mechatronics engineer to take the admin out of Sri Lankan businesses.",
+        content: "Founded in 2025 by a mechatronics engineer to build digital tools around the people who run Sri Lankan businesses.",
       },
     ],
   }),
@@ -28,12 +28,12 @@ function AboutPage() {
         <div className="mx-auto max-w-4xl px-6 pt-20 pb-14">
           <p className="text-xs uppercase tracking-[0.2em] text-primary mb-4">About NeoFlow Labs</p>
           <h1 className="text-4xl md:text-6xl leading-[1.08]">
-            We build the systems that take the admin out of running a business.
+            We build digital tools around the people who run your business.
           </h1>
           <p className="mt-6 text-lg text-muted-foreground max-w-2xl leading-relaxed">
-            NeoFlow Labs is a Sri Lankan automation company and an official Meta Tech Provider. We help
-            businesses turn the work they do by hand on WhatsApp, Excel and paper into systems that run
-            on their own.
+            NeoFlow Labs is a Sri Lankan digital solutions company. We design custom software,
+            automation, dashboards and IoT systems that fit how your team already works. As an official
+            Meta Tech Provider, we also specialise in bringing WhatsApp into those systems.
           </p>
         </div>
       </section>
@@ -62,17 +62,18 @@ function AboutPage() {
             showed me how much time even well-run businesses lose to manual processes.
           </p>
           <p>
-            When I started looking closely at local businesses, I kept seeing the same thing. The demand
-            was there, but the owners and their staff were buried in admin. Orders came in as WhatsApp
-            screenshots and were copied into notebooks. The same answers were typed again and again. The
-            real numbers lived in someone's head. The software built overseas didn't fit, because here,
-            business runs on WhatsApp.
+            When I started looking closely at local businesses, I kept seeing the same thing. The people
+            were good at their jobs, but they were spending their days working around their tools:
+            copying orders from WhatsApp into notebooks, typing the same answers again and again, and
+            chasing numbers across spreadsheets. Software built overseas rarely fit, because it wasn't
+            designed around how teams here actually work.
           </p>
           <p>
-            So in 2025 I started NeoFlow Labs to build for that reality: automation that lives where your
-            customers already are, connected to the systems your team uses every day. We became an
-            official Meta Tech Provider so our clients get the proper WhatsApp Business API, not
-            workarounds that put their number at risk.
+            So in 2025 I started NeoFlow Labs to build tools around people: systems that fit the way a
+            team already works, connect what they already use, and give them more time for the work that
+            needs a person. Because so much of business here runs on WhatsApp, we also became an official
+            Meta Tech Provider, so our clients get the proper WhatsApp Business API, not workarounds that
+            put their number at risk.
           </p>
           <p className="text-foreground">
             When you work with NeoFlow, you work with me directly, from the first call through to support
@@ -86,17 +87,22 @@ function AboutPage() {
       <section className="mx-auto max-w-7xl px-6 py-16 border-t border-border/40">
         <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3">How we operate</p>
         <h2 className="text-3xl md:text-4xl mb-10">A few things we always do</h2>
-        <div className="grid md:grid-cols-2 gap-5">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {[
             {
+              icon: <Users />,
+              title: "Built with your team",
+              desc: "We design around how your people actually work, test with them as we build, and train them properly, so the system makes their day easier rather than adding to it.",
+            },
+            {
               icon: <ShieldCheck />,
-              title: "Official API only",
-              desc: "Everything runs on Meta's official WhatsApp Business Platform. If you already use the WhatsApp Business app, you can keep using it on the same number alongside the automation.",
+              title: "WhatsApp done properly",
+              desc: "As an official Meta Tech Provider, we build on Meta's official WhatsApp Business Platform. If you already use the WhatsApp Business app, you can keep using it on the same number.",
             },
             {
               icon: <Server />,
               title: "Your setup is yours",
-              desc: "Each client runs on their own isolated workflows and database. Your customer data never sits mixed in with another business's.",
+              desc: "Each client runs on their own isolated workflows and database. Your data never sits mixed in with another business's.",
             },
             {
               icon: <Receipt />,
@@ -106,7 +112,12 @@ function AboutPage() {
             {
               icon: <Wrench />,
               title: "Software and hardware",
-              desc: "Because of the engineering background, we can also build the physical side: sensors, counters and devices that feed the same dashboards.",
+              desc: "Because of the engineering background, we also build the physical side: sensors, counters, gate and access systems that feed the same dashboards.",
+            },
+            {
+              icon: <LifeBuoy />,
+              title: "We stay after go-live",
+              desc: "We maintain the systems we build, support your team when they need help, and keep improving things as your business grows.",
             },
           ].map((v) => (
             <div key={v.title} className="rounded-2xl border border-border bg-card p-6 flex gap-4">
