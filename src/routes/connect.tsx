@@ -32,6 +32,7 @@ type Status = "idle" | "loading" | "connecting" | "saving" | "done" | "error";
 
 function ConnectPage() {
   const [sdkReady, setSdkReady] = useState(false);
+  const [sdkFailed, setSdkFailed] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
   const [businessName, setBusinessName] = useState("");
@@ -58,6 +59,9 @@ function ConnectPage() {
     s.async = true;
     s.defer = true;
     s.crossOrigin = "anonymous";
+    // If an ad blocker or privacy extension blocks the SDK, tell the client instead of
+    // leaving the button on "Loading…" forever.
+    s.onerror = () => setSdkFailed(true);
     document.body.appendChild(s);
   }, []);
 
@@ -200,7 +204,7 @@ function ConnectPage() {
             className="mt-1 w-full rounded-md border px-3 py-2"
             value={businessName}
             onChange={(e) => setBusinessName(e.target.value)}
-            placeholder="e.g. Absons Exim (Pvt) Ltd"
+            placeholder="e.g. Your Company (Pvt) Ltd"
           />
         </label>
 
@@ -222,8 +226,25 @@ function ConnectPage() {
           disabled={!sdkReady || busy || !businessName.trim()}
           className="w-full rounded-md bg-[#1877F2] px-4 py-3 font-medium text-white disabled:opacity-50"
         >
-          {!sdkReady ? "Loading…" : busy ? "Connecting…" : "Connect with Facebook"}
+          {sdkFailed
+            ? "Facebook login unavailable"
+            : !sdkReady
+              ? "Loading…"
+              : busy
+                ? "Connecting…"
+                : "Connect with Facebook"}
         </button>
+
+        {sdkFailed && (
+          <p className="text-sm text-red-600">
+            We couldn't load Facebook login. Please turn off any ad blocker or privacy extension
+            for this page (or try Chrome on another device), then refresh.
+          </p>
+        )}
+
+        {sdkReady && !busy && !businessName.trim() && (
+          <p className="text-xs text-muted-foreground">Enter your business name to continue.</p>
+        )}
 
         {message && (
           <p
