@@ -62,11 +62,11 @@ function ContactPage() {
         <div className="space-y-6">
           <div className="rounded-2xl border border-border bg-card p-6">
             <div className="flex items-center gap-3"><MapPin className="text-primary" size={18} /><span className="font-medium">Location</span></div>
-            <p className="text-sm text-muted-foreground mt-2">Colombo, Sri Lanka — working with clients globally.</p>
+            <p className="text-sm text-muted-foreground mt-2">Gampaha, Sri Lanka. Working with clients island-wide.</p>
           </div>
           <div className="rounded-2xl border border-border bg-card p-6">
             <div className="flex items-center gap-3"><Mail className="text-primary" size={18} /><span className="font-medium">Email</span></div>
-            <p className="text-sm text-muted-foreground mt-2">neoflowlabs@gmail.com</p>
+            <a href="mailto:director@neoflowlabs.com" className="text-sm text-muted-foreground mt-2 block hover:text-primary">director@neoflowlabs.com</a>
           </div>
           <div className="rounded-2xl border border-border bg-card p-6">
             <div className="flex items-center gap-3"><Phone className="text-primary" size={18} /><span className="font-medium">Response time</span></div>
@@ -74,7 +74,7 @@ function ContactPage() {
           </div>
           <div className="rounded-2xl border border-border bg-card p-6">
             <div className="flex items-center gap-3"><Phone className="text-primary" size={18} /><span className="font-medium">Phone</span></div>
-            <a href="tel:+94779138604" className="text-sm text-muted-foreground mt-2 block hover:text-primary">0779138604</a>
+            <a href="tel:+94717138604" className="text-sm text-muted-foreground mt-2 block hover:text-primary">+94 71 713 8604</a>
           </div>
           <div className="rounded-2xl border border-border bg-card p-6">
             <div className="flex items-center gap-3"><Instagram className="text-primary" size={18} /><span className="font-medium">Social</span></div>
