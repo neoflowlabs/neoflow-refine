@@ -70,18 +70,50 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
+const ORGANIZATION_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "NeoFlow Labs (Private) Limited",
+  alternateName: "NeoFlow Labs",
+  url: "https://www.neoflowlabs.com",
+  logo: "https://www.neoflowlabs.com/favicon.png",
+  image: "https://www.neoflowlabs.com/og-image.png",
+  slogan: "Smart Systems. Smarter Operations.",
+  description:
+    "Sri Lankan digital solutions company building custom software, workflow automation, dashboards and IoT systems. Official Meta Tech Provider for the WhatsApp Business Platform.",
+  foundingDate: "2025-11-30",
+  founder: { "@type": "Person", name: "Sanula Amarasinghe", jobTitle: "Founder & CEO" },
+  email: "director@neoflowlabs.com",
+  telephone: "+94717138604",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Gampaha",
+    addressRegion: "Western Province",
+    addressCountry: "LK",
+  },
+  areaServed: "LK",
+  sameAs: ["https://www.instagram.com/neoflow_labs/", "https://www.tiktok.com/@neoflow.labs"],
+};
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "NeoFlow Labs — Engineering the Future of Industry" },
-      { name: "description", content: "NeoFlow Labs builds intelligent automation, IoT systems, and EduTech platforms — precision-engineered for businesses that demand more." },
+      { title: "NeoFlow Labs | Digital Solutions & WhatsApp Automation in Sri Lanka" },
+      { name: "description", content: "NeoFlow Labs builds custom software, automation, dashboards and IoT systems around the way your team works. Official Meta Tech Provider in Sri Lanka." },
       { name: "author", content: "NeoFlow Labs" },
-      { property: "og:title", content: "NeoFlow Labs — Engineering the Future of Industry" },
-      { property: "og:description", content: "Automation, IoT, Data & AI, and EduTech — built in Sri Lanka." },
+      { name: "theme-color", content: "#0a1120" },
+      { property: "og:site_name", content: "NeoFlow Labs" },
+      { property: "og:title", content: "NeoFlow Labs | Systems built around your team" },
+      { property: "og:description", content: "Custom software, automation, dashboards and IoT for Sri Lankan businesses. Official Meta Tech Provider." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { property: "og:image", content: "https://www.neoflowlabs.com/og-image.png" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:locale", content: "en_LK" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "https://www.neoflowlabs.com/og-image.png" },
     ],
     links: [
       {
@@ -98,6 +130,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         children: `window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-XSFM6Z91KC');`,
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(ORGANIZATION_SCHEMA),
       },
     ],
   }),

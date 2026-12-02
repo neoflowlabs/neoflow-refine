@@ -1,15 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Mail, MapPin, Phone, Send, Instagram, Music2 } from "lucide-react";
+import { Mail, MapPin, Phone, Send, Instagram, Music2, MessageCircle, Clock } from "lucide-react";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact NeoFlow Labs — Get a Free Consultation" },
-      { name: "description", content: "Get in touch with NeoFlow Labs. Tell us what you're building and we'll come back with a precise plan." },
-      { property: "og:title", content: "Contact NeoFlow Labs — Get a Free Consultation" },
-      { property: "og:description", content: "Start a conversation about your next automation, IoT, or software project." },
+      { title: "Contact NeoFlow Labs | Gampaha, Sri Lanka" },
+      { name: "description", content: "Talk to NeoFlow Labs about custom software, automation or WhatsApp for your business. WhatsApp, call or send a brief. We reply within one working day." },
+      { property: "og:title", content: "Contact NeoFlow Labs" },
+      { property: "og:description", content: "Tell us how your team works today and where it gets stuck." },
     ],
   }),
   component: ContactPage,
@@ -49,36 +49,52 @@ function ContactPage() {
   return (
     <>
       <section className="bg-hero">
-        <div className="mx-auto max-w-5xl px-6 pt-20 pb-12 text-center">
-          <p className="text-xs uppercase tracking-[0.2em] text-primary mb-4">Get in touch</p>
-          <h1 className="text-5xl md:text-7xl">Let's <span className="font-display-italic text-gradient-accent">build</span> something</h1>
-          <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Share a few details about your project. We'll respond within one business day with next steps.
+        <div className="mx-auto max-w-6xl px-6 pt-20 pb-12">
+          <p className="text-xs uppercase tracking-[0.2em] text-primary mb-4">Contact</p>
+          <h1 className="text-4xl md:text-6xl leading-[1.08] max-w-3xl">Tell us about your business</h1>
+          <p className="mt-6 text-lg text-muted-foreground max-w-2xl leading-relaxed">
+            A few lines on how your team works today and what's slowing them down is plenty to start.
+            You'll hear back from Sanula directly, within one working day.
           </p>
         </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-6 py-16 grid md:grid-cols-[1fr_1.5fr] gap-10">
-        <div className="space-y-6">
-          <div className="rounded-2xl border border-border bg-card p-6">
-            <div className="flex items-center gap-3"><MapPin className="text-primary" size={18} /><span className="font-medium">Location</span></div>
-            <p className="text-sm text-muted-foreground mt-2">Gampaha, Sri Lanka. Working with clients island-wide.</p>
+        <div className="space-y-4">
+          <a
+            href="https://wa.me/94717138604?text=Hi%20NeoFlow%2C%20I%27d%20like%20to%20talk%20about%20a%20system%20for%20my%20business."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group block rounded-2xl border border-primary/50 bg-card p-6 transition-colors hover:border-primary"
+          >
+            <div className="flex items-center gap-3">
+              <MessageCircle className="text-primary" size={18} />
+              <span className="font-medium">Quickest: WhatsApp us</span>
+            </div>
+            <p className="text-sm text-muted-foreground mt-2">+94 71 713 8604. Send a message any time and we'll reply during working hours.</p>
+            <span className="mt-4 inline-flex rounded-full bg-primary px-4 py-2 text-xs font-medium text-primary-foreground">Open WhatsApp</span>
+          </a>
+          <div className="rounded-2xl border border-border bg-card p-6 space-y-4 text-sm">
+            <div className="flex items-start gap-3">
+              <Phone className="text-primary mt-0.5" size={16} />
+              <a href="tel:+94717138604" className="text-muted-foreground hover:text-primary">+94 71 713 8604</a>
+            </div>
+            <div className="flex items-start gap-3">
+              <Mail className="text-primary mt-0.5" size={16} />
+              <a href="mailto:director@neoflowlabs.com" className="text-muted-foreground hover:text-primary">director@neoflowlabs.com</a>
+            </div>
+            <div className="flex items-start gap-3">
+              <MapPin className="text-primary mt-0.5" size={16} />
+              <span className="text-muted-foreground">Gampaha, Western Province, Sri Lanka. Working with clients island-wide.</span>
+            </div>
+            <div className="flex items-start gap-3">
+              <Clock className="text-primary mt-0.5" size={16} />
+              <span className="text-muted-foreground">Replies within one working day, Monday to Friday.</span>
+            </div>
           </div>
-          <div className="rounded-2xl border border-border bg-card p-6">
-            <div className="flex items-center gap-3"><Mail className="text-primary" size={18} /><span className="font-medium">Email</span></div>
-            <a href="mailto:director@neoflowlabs.com" className="text-sm text-muted-foreground mt-2 block hover:text-primary">director@neoflowlabs.com</a>
-          </div>
-          <div className="rounded-2xl border border-border bg-card p-6">
-            <div className="flex items-center gap-3"><Phone className="text-primary" size={18} /><span className="font-medium">Response time</span></div>
-            <p className="text-sm text-muted-foreground mt-2">Within 1 business day, Mon–Fri.</p>
-          </div>
-          <div className="rounded-2xl border border-border bg-card p-6">
-            <div className="flex items-center gap-3"><Phone className="text-primary" size={18} /><span className="font-medium">Phone</span></div>
-            <a href="tel:+94717138604" className="text-sm text-muted-foreground mt-2 block hover:text-primary">+94 71 713 8604</a>
-          </div>
-          <div className="rounded-2xl border border-border bg-card p-6">
-            <div className="flex items-center gap-3"><Instagram className="text-primary" size={18} /><span className="font-medium">Social</span></div>
-            <div className="mt-3 flex flex-col gap-2 text-sm">
+          <div className="rounded-2xl border border-border bg-card p-6 text-sm">
+            <p className="text-xs uppercase tracking-widest text-muted-foreground mb-3">Follow our work</p>
+            <div className="flex flex-col gap-2">
               <a href="https://www.instagram.com/neoflow_labs/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary">
                 <Instagram size={14} /> @neoflow_labs
               </a>
@@ -87,32 +103,38 @@ function ContactPage() {
               </a>
             </div>
           </div>
+          <p className="px-1 text-xs text-muted-foreground">NeoFlow Labs (Private) Limited · Reg. No. PV00347999</p>
         </div>
 
         <form
           ref={formRef}
           onSubmit={handleSubmit}
-          className="rounded-2xl border border-border bg-card p-8 space-y-5"
+          className="rounded-2xl border border-border bg-card p-8 space-y-5 self-start"
         >
           <div className="grid sm:grid-cols-2 gap-5">
             <Field label="Name" name="name" placeholder="Your name" required />
             <Field label="Email" name="email" type="email" placeholder="you@company.com" required />
           </div>
-          <Field label="Company" name="company" placeholder="Where do you work?" />
+          <div className="grid sm:grid-cols-2 gap-5">
+            <Field label="Company" name="company" placeholder="Business name" />
+            <Field label="Phone / WhatsApp" name="phone" type="tel" placeholder="07X XXX XXXX" />
+          </div>
           <div>
-            <label className="block text-xs uppercase tracking-widest text-muted-foreground mb-2">Project type</label>
+            <label className="block text-xs uppercase tracking-widest text-muted-foreground mb-2">What are you interested in?</label>
             <select name="project-type" className="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm focus:outline-none focus:border-primary">
-              <option>Automation / Internal Tools</option>
-              <option>IoT / Connected Hardware</option>
-              <option>Data & AI</option>
-              <option>EduTech Platform</option>
-              <option>POS / Booking System</option>
-              <option>Other</option>
+              <option>WhatsApp Business Platform</option>
+              <option>Custom software or portal</option>
+              <option>Workflow automation</option>
+              <option>Dashboards & AI</option>
+              <option>Mobile or field app</option>
+              <option>IoT or access system</option>
+              <option>Website or booking system</option>
+              <option>Not sure yet</option>
             </select>
           </div>
           <div>
-            <label className="block text-xs uppercase tracking-widest text-muted-foreground mb-2">Tell us about your project</label>
-            <textarea name="message" rows={5} placeholder="Goals, timeline, current systems..." className="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm focus:outline-none focus:border-primary resize-none" />
+            <label className="block text-xs uppercase tracking-widest text-muted-foreground mb-2">How does your team work today?</label>
+            <textarea name="message" rows={5} placeholder="What you do, the tools you use now (WhatsApp, Excel, paper...), and what takes up the most time." className="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm focus:outline-none focus:border-primary resize-none" />
           </div>
           <button
             type="submit"

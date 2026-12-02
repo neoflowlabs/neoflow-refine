@@ -6,6 +6,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 
 export const Route = createFileRoute("/connect")({
+  head: () => ({
+    meta: [
+      { title: "Client onboarding: Connect WhatsApp | NeoFlow Labs" },
+      // Client-only page: keep it out of search results (doesn't affect Meta or the signup flow).
+      { name: "robots", content: "noindex" },
+    ],
+  }),
   component: ConnectPage,
 });
 

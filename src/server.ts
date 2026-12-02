@@ -1,6 +1,7 @@
 import "./lib/error-capture";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { PROJECTS } from "./lib/projects";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -59,38 +60,32 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
 }
 
 function sitemapResponse(): Response {
+  const base = "https://www.neoflowlabs.com";
+  const pages: { path: string; freq: string; priority: string }[] = [
+    { path: "/", freq: "weekly", priority: "1.0" },
+    { path: "/services", freq: "monthly", priority: "0.9" },
+    { path: "/projects", freq: "monthly", priority: "0.9" },
+    { path: "/about", freq: "monthly", priority: "0.8" },
+    { path: "/clients", freq: "monthly", priority: "0.7" },
+    { path: "/contact", freq: "monthly", priority: "0.7" },
+    ...PROJECTS.map((p) => ({
+      path: `/projects/${p.slug}`,
+      freq: "monthly",
+      priority: p.featured ? "0.8" : "0.6",
+    })),
+    { path: "/privacy-policy", freq: "yearly", priority: "0.3" },
+  ];
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.neoflowlabs.com/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://www.neoflowlabs.com/about</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.neoflowlabs.com/services</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.neoflowlabs.com/projects</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.neoflowlabs.com/contact</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.neoflowlabs.com/clients</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
+${pages
+  .map(
+    (p) => `  <url>
+    <loc>${base}${p.path}</loc>
+    <changefreq>${p.freq}</changefreq>
+    <priority>${p.priority}</priority>
+  </url>`
+  )
+  .join("\n")}
 </urlset>`;
 
   return new Response(sitemap, {
