@@ -1,5 +1,8 @@
 export type Result = { stat: string; label: string };
 
+/** A screenshot of the real system. All client data must be hidden before adding one. */
+export type Screen = { src: string; alt: string; label: string; caption?: string };
+
 export type Project = {
   slug: string;
   sector: string;
@@ -15,6 +18,7 @@ export type Project = {
   chips: string[];
   videoUrl?: string;
   poster?: string;
+  screens?: Screen[];
   featured: boolean;
 };
 
@@ -65,6 +69,14 @@ export const PROJECTS: Project[] = [
       { stat: "Real-time", label: "visibility of overdue payments" },
     ],
     chips: ["Custom web platform", "Workflow automation", "Dashboards"],
+    screens: [
+      {
+        src: "/projects/ita-unipay.webp",
+        alt: "ITA UniPay overview dashboard with programme fees, collections, outstanding balances and students by programme",
+        label: "ITA UniPay",
+        caption: "The management overview: fees, collections and outstanding balances at a glance. Figures hidden for privacy.",
+      },
+    ],
     featured: true,
   },
   {
@@ -129,6 +141,14 @@ export const PROJECTS: Project[] = [
       "Real-time director's dashboard for lead volume and conversion",
     ],
     chips: ["WhatsApp Business Platform", "Messenger API", "Instagram API", "Lead management"],
+    screens: [
+      {
+        src: "/projects/ita-unileads.webp",
+        alt: "ITA UniLeads inquiries view with the lead inbox and a live team summary of unassigned, overdue and pipeline stages",
+        label: "ITA UniLeads",
+        caption: "The admissions team's inbox and live summary. Lead names, messages and counts hidden for privacy.",
+      },
+    ],
     featured: true,
   },
 

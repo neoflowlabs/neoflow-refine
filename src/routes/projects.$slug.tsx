@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import type { ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { getProjectBySlug, PROJECTS, type Project } from "@/lib/projects";
 
@@ -13,7 +14,9 @@ export const Route = createFileRoute("/projects/$slug")({
         { name: "description", content: description },
         { property: "og:title", content: title },
         { property: "og:description", content: description },
-        ...(p?.poster ? [{ property: "og:image", content: `https://www.neoflowlabs.com${p.poster}` }] : []),
+        ...(p?.screens?.[0] || p?.poster
+          ? [{ property: "og:image", content: `https://www.neoflowlabs.com${p?.screens?.[0]?.src ?? p?.poster}` }]
+          : []),
       ],
     };
   },
@@ -105,6 +108,23 @@ function ProjectDetail() {
         </section>
       )}
 
+      {/* Screens of the real system (client data hidden) */}
+      {project.screens && project.screens.length > 0 && (
+        <section className="mx-auto max-w-6xl px-6 pt-14 pb-4">
+          <p className="text-xs uppercase tracking-[0.2em] text-primary mb-5">The system</p>
+          <div className="space-y-10">
+            {project.screens.map((sc) => (
+              <figure key={sc.src}>
+                <BrowserFrame label={sc.label}>
+                  <img src={sc.src} alt={sc.alt} loading="lazy" className="block w-full h-auto" />
+                </BrowserFrame>
+                {sc.caption && <figcaption className="mt-3 text-sm text-muted-foreground">{sc.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Video only when there is one. No placeholder. */}
       {project.videoUrl && (
         <section className="mx-auto max-w-5xl px-6 py-12">
@@ -168,5 +188,23 @@ function ProjectDetail() {
         </div>
       </section>
     </>
+  );
+}
+
+/** A simple browser-window frame around a screenshot. */
+function BrowserFrame({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="overflow-hidden rounded-2xl border border-border/70 bg-card shadow-[var(--shadow-card)]">
+      <div className="flex items-center gap-3 border-b border-border/60 bg-secondary/60 px-4 py-2.5">
+        <div className="flex gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]/80" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]/80" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]/80" />
+        </div>
+        <div className="mx-auto rounded-md bg-background/60 px-4 py-1 text-[11px] text-muted-foreground">{label}</div>
+        <div className="w-[46px]" />
+      </div>
+      {children}
+    </div>
   );
 }

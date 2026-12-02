@@ -41,7 +41,7 @@ function ProjectsPage() {
               key={p.slug}
               to="/projects/$slug"
               params={{ slug: p.slug }}
-              className={`group grid gap-8 rounded-2xl border border-border/70 bg-card p-7 md:p-9 transition-colors hover:border-primary/50 ${p.results ? "lg:grid-cols-[1.3fr_1fr]" : ""}`}
+              className={`group grid gap-8 rounded-2xl border border-border/70 bg-card p-7 md:p-9 transition-colors hover:border-primary/50 ${p.results || p.screens ? "lg:grid-cols-[1.3fr_1fr]" : ""}`}
             >
               <div>
                 <p className="text-xs uppercase tracking-widest text-primary">{p.sector}</p>
@@ -57,6 +57,11 @@ function ProjectsPage() {
                   Read the case study <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
                 </span>
               </div>
+              {!p.results && p.screens?.[0] && (
+                <div className="overflow-hidden rounded-xl border border-border/60 self-center">
+                  <img src={p.screens[0].src} alt={p.screens[0].alt} loading="lazy" className="block w-full h-auto transition-transform duration-500 group-hover:scale-[1.02]" />
+                </div>
+              )}
               {p.results && (
                 <div className="grid sm:grid-cols-3 lg:grid-cols-1 gap-3 self-center">
                   {p.results.map((r) => (
