@@ -102,6 +102,7 @@ function Index() {
       </section>
 
       {/* THE PROBLEM */}
+      <div className="section-light">
       <section className="mx-auto max-w-7xl px-6 py-20">
         <div className="grid md:grid-cols-[0.9fr_1.1fr] gap-12 items-start">
           <div>
@@ -127,9 +128,10 @@ function Index() {
           </div>
         </div>
       </section>
+      </div>
 
       {/* WHAT WE BUILD */}
-      <section className="mx-auto max-w-7xl px-6 py-20 border-t border-border/40">
+      <section className="mx-auto max-w-7xl px-6 py-20">
         <div className="flex items-end justify-between flex-wrap gap-6 mb-10">
           <div>
             <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3">What we build</p>
@@ -202,7 +204,8 @@ function Index() {
       </section>
 
       {/* RESULTS */}
-      <section className="mx-auto max-w-7xl px-6 py-20 border-t border-border/40">
+      <div className="section-light">
+      <section className="mx-auto max-w-7xl px-6 py-20">
         <div className="flex items-end justify-between flex-wrap gap-6 mb-10">
           <div>
             <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3">Recent results</p>
@@ -237,9 +240,10 @@ function Index() {
         </div>
         <p className="mt-4 text-xs text-muted-foreground">Some client names are withheld under confidentiality agreements.</p>
       </section>
+      </div>
 
       {/* HOW WE WORK */}
-      <section className="mx-auto max-w-7xl px-6 py-20 border-t border-border/40">
+      <section className="mx-auto max-w-7xl px-6 py-20">
         <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3">How we work</p>
         <h2 className="text-3xl md:text-4xl mb-10">Built with your team, not just for them</h2>
         <ol className="grid md:grid-cols-4 gap-5">
@@ -259,7 +263,8 @@ function Index() {
       </section>
 
       {/* FOUNDER NOTE */}
-      <section className="mx-auto max-w-7xl px-6 py-20 border-t border-border/40">
+      <div className="section-light">
+      <section className="mx-auto max-w-7xl px-6 py-20">
         <div className="grid md:grid-cols-[220px_1fr] gap-8 md:gap-12 items-center max-w-5xl">
           <img
             src={founderPhoto}
@@ -284,9 +289,10 @@ function Index() {
           </div>
         </div>
       </section>
+      </div>
 
       {/* CTA */}
-      <section className="mx-auto max-w-7xl px-6 pb-24">
+      <section className="mx-auto max-w-7xl px-6 py-24">
         <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-10 md:p-14 bg-hero">
           <div className="absolute inset-0 grid-dot opacity-40" />
           <div className="relative grid md:grid-cols-2 gap-8 items-center">

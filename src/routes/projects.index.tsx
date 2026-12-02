@@ -33,6 +33,7 @@ function ProjectsPage() {
       </section>
 
       {/* CASE STUDIES */}
+      <div className="section-light">
       <section className="mx-auto max-w-7xl px-6 py-16">
         <p className="text-xs uppercase tracking-[0.2em] text-primary mb-6">Case studies</p>
         <div className="space-y-5">
@@ -71,9 +72,10 @@ function ProjectsPage() {
           ))}
         </div>
       </section>
+      </div>
 
       {/* OTHER BUILDS */}
-      <section className="mx-auto max-w-7xl px-6 py-16 border-t border-border/40">
+      <section className="mx-auto max-w-7xl px-6 py-16">
         <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3">More systems we've built</p>
         <h2 className="text-3xl md:text-4xl mb-10">Booking, POS and learning systems</h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">

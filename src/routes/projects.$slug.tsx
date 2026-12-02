@@ -68,8 +68,10 @@ function ProjectDetail() {
         </div>
       </section>
 
+      {(project.results || project.challenge || project.solution) && (
+      <div className="section-light">
       {project.results && (
-        <section className="mx-auto max-w-5xl px-6 pt-12">
+        <section className="mx-auto max-w-5xl px-6 pt-14">
           <div className="grid sm:grid-cols-3 gap-4">
             {project.results.map((r) => (
               <div key={r.label} className="rounded-2xl border border-border/60 bg-card p-6">
@@ -103,6 +105,9 @@ function ProjectDetail() {
             </div>
           )}
         </section>
+      )}
+      {!(project.challenge || project.solution) && <div className="pb-14" />}
+      </div>
       )}
 
       {/* Video only when there is one. No placeholder. */}

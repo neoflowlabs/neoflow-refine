@@ -60,6 +60,7 @@ function ClientsPage() {
       </section>
 
       {/* INDUSTRIES */}
+      <div className="section-light">
       <section className="mx-auto max-w-7xl px-6 py-16">
         <p className="text-xs uppercase tracking-[0.2em] text-primary mb-6">Industries we serve</p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -91,9 +92,10 @@ function ClientsPage() {
           })}
         </div>
       </section>
+      </div>
 
       {/* CLIENT SPOTLIGHT */}
-      <section className="mx-auto max-w-7xl px-6 py-16 border-t border-border/40">
+      <section className="mx-auto max-w-7xl px-6 py-16">
         <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3">Client spotlight</p>
         <div className="rounded-3xl border border-border/70 bg-card p-8 md:p-12 grid lg:grid-cols-[0.9fr_1.1fr] gap-10">
           <div>
@@ -130,7 +132,8 @@ function ClientsPage() {
       </section>
 
       {/* RESULTS */}
-      <section className="mx-auto max-w-7xl px-6 py-16 border-t border-border/40">
+      <div className="section-light">
+      <section className="mx-auto max-w-7xl px-6 py-16">
         <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3">Results</p>
         <h2 className="text-3xl md:text-4xl mb-10">What changed for their teams</h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -151,8 +154,9 @@ function ClientsPage() {
         </div>
         <p className="mt-4 text-xs text-muted-foreground">Some client names are withheld under confidentiality agreements.</p>
       </section>
+      </div>
 
-      <section className="mx-auto max-w-7xl px-6 pb-24">
+      <section className="mx-auto max-w-7xl px-6 py-24">
         <div className="rounded-3xl border border-border bg-card p-10 md:p-14 text-center">
           <h2 className="text-3xl md:text-4xl">Is your industry missing?</h2>
           <p className="mt-4 text-muted-foreground max-w-xl mx-auto">

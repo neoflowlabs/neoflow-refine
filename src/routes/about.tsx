@@ -39,6 +39,7 @@ function AboutPage() {
       </section>
 
       {/* STORY */}
+      <div className="section-light">
       <section className="mx-auto max-w-5xl px-6 py-16 grid md:grid-cols-[260px_1fr] gap-10 md:gap-14 items-start">
         <figure className="md:sticky md:top-24">
           <img
@@ -82,9 +83,10 @@ function AboutPage() {
         </div>
         </div>
       </section>
+      </div>
 
       {/* HOW WE OPERATE */}
-      <section className="mx-auto max-w-7xl px-6 py-16 border-t border-border/40">
+      <section className="mx-auto max-w-7xl px-6 py-16">
         <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3">How we operate</p>
         <h2 className="text-3xl md:text-4xl mb-10">A few things we always do</h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -132,7 +134,8 @@ function AboutPage() {
       </section>
 
       {/* COMPANY FACTS */}
-      <section className="mx-auto max-w-7xl px-6 py-16 border-t border-border/40">
+      <div className="section-light">
+      <section className="mx-auto max-w-7xl px-6 py-16">
         <p className="text-xs uppercase tracking-[0.2em] text-primary mb-6">Company details</p>
         <dl className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 text-sm">
           {[
@@ -148,8 +151,9 @@ function AboutPage() {
           ))}
         </dl>
       </section>
+      </div>
 
-      <section className="mx-auto max-w-7xl px-6 pb-20">
+      <section className="mx-auto max-w-7xl px-6 py-20">
         <div className="rounded-3xl border border-border bg-card p-10 md:p-14 text-center">
           <h2 className="text-3xl md:text-4xl">Want to see what we've built?</h2>
           <p className="text-muted-foreground mt-4 max-w-xl mx-auto">

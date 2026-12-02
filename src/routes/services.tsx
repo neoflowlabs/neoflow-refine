@@ -189,7 +189,8 @@ function ServicesPage() {
       </section>
 
       {/* TWO APPROACHES */}
-      <section className="mx-auto max-w-7xl px-6 py-16 border-t border-border/40">
+      <div className="section-light">
+      <section className="mx-auto max-w-7xl px-6 py-16">
         <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3">Two ways we deliver</p>
         <h2 className="text-3xl md:text-4xl max-w-3xl">We pick the approach that fits the problem, not the other way round</h2>
         <div className="mt-10 grid md:grid-cols-2 gap-5">
@@ -217,9 +218,10 @@ function ServicesPage() {
           ))}
         </div>
       </section>
+      </div>
 
       {/* PROCESS */}
-      <section className="mx-auto max-w-7xl px-6 py-16 border-t border-border/40">
+      <section className="mx-auto max-w-7xl px-6 py-16">
         <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3">How a project runs</p>
         <h2 className="text-3xl md:text-4xl mb-10">Four steps, with your team involved in each</h2>
         <ol className="grid md:grid-cols-4 gap-5">
@@ -239,7 +241,8 @@ function ServicesPage() {
       </section>
 
       {/* FAQ */}
-      <section className="mx-auto max-w-4xl px-6 py-16 border-t border-border/40">
+      <div className="section-light">
+      <section className="mx-auto max-w-4xl px-6 py-16">
         <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3">Questions we're often asked</p>
         <h2 className="text-3xl md:text-4xl mb-8">FAQ</h2>
         <div className="divide-y divide-border/60 rounded-2xl border border-border/70 bg-card">
@@ -254,8 +257,9 @@ function ServicesPage() {
           ))}
         </div>
       </section>
+      </div>
 
-      <section className="mx-auto max-w-7xl px-6 pb-24">
+      <section className="mx-auto max-w-7xl px-6 py-24">
         <div className="rounded-3xl border border-border bg-card p-10 md:p-14 text-center">
           <h2 className="text-3xl md:text-4xl">Not sure which of these you need?</h2>
           <p className="mt-4 text-muted-foreground max-w-xl mx-auto">

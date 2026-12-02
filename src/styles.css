@@ -190,3 +190,29 @@
     background-size: 28px 28px;
   }
 }
+
+/*
+ * Light sections: wrap any section in <div className="section-light"> to switch it to the
+ * brand off-white (#EDE9E2). Every colour token is redefined inside, so cards, borders,
+ * muted text and buttons adapt automatically. The orange is a little deeper here so text
+ * in it stays readable on the light background.
+ */
+.section-light {
+  --background: oklch(0.932 0.011 80);        /* #EDE9E2 */
+  --foreground: oklch(0.22 0.035 258);        /* deep navy text */
+  --card: oklch(0.97 0.007 80);               /* #F7F4EF */
+  --card-foreground: oklch(0.22 0.035 258);
+  --popover: oklch(0.97 0.007 80);
+  --popover-foreground: oklch(0.22 0.035 258);
+  --secondary: oklch(0.9 0.012 80);
+  --secondary-foreground: oklch(0.22 0.035 258);
+  --muted: oklch(0.9 0.012 80);
+  --muted-foreground: oklch(0.44 0.025 258);
+  --border: oklch(0.85 0.015 80);
+  --input: oklch(0.85 0.015 80);
+  --primary: oklch(0.6 0.19 42);
+  --primary-foreground: oklch(0.99 0.005 80);
+  --accent: oklch(0.6 0.19 42);
+  background-color: var(--background);
+  color: var(--foreground);
+}
