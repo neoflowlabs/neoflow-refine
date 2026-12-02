@@ -4,7 +4,17 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@300;400;500;600;700&display=swap");
+/* Brand fonts (Syne for headings, DM Sans for text), self-hosted via Fontsource. */
+@import "@fontsource-variable/syne";
+@import "@fontsource-variable/dm-sans";
+
+/* Syne's "~" is tiny and reads like a dot in stats like "~80%". Draw that one character in DM Sans. */
+@font-face {
+  font-family: "NF Tilde";
+  src: url("../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 100 1000;
+  unicode-range: U+007E;
+}
 
 /*
  * Design system definition.
@@ -91,8 +101,8 @@
   --gradient-accent: linear-gradient(135deg, oklch(0.72 0.19 45), oklch(0.78 0.17 55));
   --shadow-glow: 0 20px 60px -20px oklch(0.72 0.19 45 / 0.45);
   --shadow-card: 0 10px 40px -15px oklch(0.10 0.03 260 / 0.6);
-  --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "NF Tilde", "Syne Variable", "Syne", system-ui, sans-serif;
+  --font-sans: "DM Sans Variable", "DM Sans", system-ui, sans-serif;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -152,18 +162,17 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
-    font-weight: 600;
+    letter-spacing: -0.025em;
+    font-weight: 700;
   }
 
   .font-display { font-family: var(--font-display); }
-  .font-display-italic { font-family: var(--font-display); font-style: italic; font-weight: 600; }
+  .font-display-italic { font-family: var(--font-display); font-weight: 700; }
 
   .text-gradient-accent {
     background: var(--gradient-accent);

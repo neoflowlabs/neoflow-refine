@@ -13,6 +13,7 @@ import {
   CheckCheck,
 } from "lucide-react";
 import founderPhoto from "@/assets/founder-sanula.webp";
+import { FEATURED } from "@/lib/projects";
 
 // One place to change the WhatsApp number used by the buttons on this page.
 const WHATSAPP_NUMBER = "94717138604";
@@ -212,50 +213,29 @@ function Index() {
           </Link>
         </div>
         <div className="grid md:grid-cols-2 gap-5">
-          {[
-            {
-              sector: "Garment manufacturing",
-              title: "Inquiry-to-quote platform with WhatsApp",
-              before: "Quotes were passed through WhatsApp groups and priced by hand, taking three to six hours.",
-              stat: "Under 60 sec",
-              statLabel: "quote turnaround for standard orders",
-            },
-            {
-              sector: "Education",
-              title: "Student payment management",
-              before: "The finance team tracked schedules, dues and receipts in spreadsheets with manual follow-ups.",
-              stat: "~12 hrs/week",
-              statLabel: "given back to the finance team",
-            },
-            {
-              sector: "Tourism",
-              title: "Itinerary and tour operations platform",
-              before: "Every itinerary was built and formatted by hand, then sent over WhatsApp and email.",
-              stat: "~70%",
-              statLabel: "less time producing itineraries",
-            },
-            {
-              sector: "Manufacturing",
-              title: "Digital gate pass system",
-              before: "Security staff logged vehicles and visitors in paper books at several gates.",
-              stat: "~65%",
-              statLabel: "faster entry processing",
-            },
-          ].map((r) => (
-            <div key={r.title} className="rounded-2xl border border-border/60 bg-card p-7 flex flex-col">
-              <p className="text-xs uppercase tracking-widest text-primary">{r.sector}</p>
-              <h3 className="mt-2 text-xl">{r.title}</h3>
-              <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-                <span className="text-foreground">Before:</span> {r.before}
-              </p>
-              <div className="mt-6 pt-5 border-t border-border/50">
-                <div className="font-display text-3xl text-primary">{r.stat}</div>
-                <div className="text-sm text-muted-foreground mt-1">{r.statLabel}</div>
+          {FEATURED.filter((p) => p.results).slice(0, 4).map((p) => (
+            <Link
+              key={p.slug}
+              to="/projects/$slug"
+              params={{ slug: p.slug }}
+              className="group rounded-2xl border border-border/60 bg-card p-7 flex flex-col transition-colors hover:border-primary/50"
+            >
+              <p className="text-xs uppercase tracking-widest text-primary">{p.sector}</p>
+              <h3 className="mt-2 text-xl">{p.title}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{p.client}</p>
+              <div className="mt-6 pt-5 border-t border-border/50 flex items-end justify-between gap-4">
+                <div>
+                  <div className="font-display text-3xl text-primary">{p.results![0].stat}</div>
+                  <div className="text-sm text-muted-foreground mt-1">{p.results![0].label}</div>
+                </div>
+                <span className="inline-flex items-center gap-1 text-sm text-muted-foreground group-hover:text-primary shrink-0">
+                  Case study <ArrowRight size={14} />
+                </span>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
-        <p className="mt-4 text-xs text-muted-foreground">Client names are withheld under confidentiality agreements.</p>
+        <p className="mt-4 text-xs text-muted-foreground">Some client names are withheld under confidentiality agreements.</p>
       </section>
 
       {/* HOW WE WORK */}
