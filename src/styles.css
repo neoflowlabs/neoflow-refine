@@ -215,4 +215,13 @@
   --accent: oklch(0.6 0.19 42);
   background-color: var(--background);
   color: var(--foreground);
+  /* Rounded panel inset from the edges: softer than a full-width hard line. */
+  margin: 0.75rem;
+  border-radius: 1.75rem;
+}
+@media (min-width: 768px) {
+  .section-light {
+    margin: 1rem 1.5rem;
+    border-radius: 2.5rem;
+  }
 }

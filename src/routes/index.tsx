@@ -204,8 +204,7 @@ function Index() {
       </section>
 
       {/* RESULTS */}
-      <div className="section-light">
-      <section className="mx-auto max-w-7xl px-6 py-20">
+      <section className="mx-auto max-w-7xl px-6 py-20 border-t border-border/40">
         <div className="flex items-end justify-between flex-wrap gap-6 mb-10">
           <div>
             <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3">Recent results</p>
@@ -240,7 +239,6 @@ function Index() {
         </div>
         <p className="mt-4 text-xs text-muted-foreground">Some client names are withheld under confidentiality agreements.</p>
       </section>
-      </div>
 
       {/* HOW WE WORK */}
       <section className="mx-auto max-w-7xl px-6 py-20">
